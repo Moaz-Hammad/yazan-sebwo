@@ -355,12 +355,6 @@
       <svg class="ic-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.5v11.2a3.2 3.2 0 1 1-2-3V7.2l-7 1.6v8.9a3.2 3.2 0 1 1-2-3V6.2L20 3.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.8"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.8"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="mtxt">شغّل أغنية يزن</span>
     </button>
-    <a class="btn btn-primary" id="shareBtn" href="#" rel="noopener">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.6 5.6 1.9-5.6 1.9L12 17.6l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M18.6 15.4l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8z" opacity=".65"/></svg> بارك ليزن
-    </a>
-    <a class="btn btn-wa" id="waBtn" href="#" rel="noopener">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.5 12.2c-.2.6-1.2 1.1-1.7 1.1-.5 0-2.2-.2-4.3-2.2-1.8-1.7-2.3-3-2.4-3.5-.1-.5.3-1.4.7-1.7.2-.2.5-.2.7-.2h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .7 1.4.8.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.2.1.8-.3 1.3z"/></svg> ابعت الدعوة على واتساب
-    </a>
     <button class="btn btn-ghost" id="icsBtn" type="button">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg> احفظ الموعد
     </button>
@@ -449,29 +443,6 @@
   } else {
     els.forEach(function(el){ el.classList.add('in'); });
   }
-
-  // share text
-  var PAGE = "https://moaz-hammad.github.io/yazan-sebwo/";
-  var MSG = "ألف مبروك يا يزن 💙🌙\nتعالوا نحتفل بسبوع يزن — الأحد ٢٧ ديسمبر ٢٠٢٦، 10 بالليل، العشرية.\n" + PAGE;
-
-  var wa = document.getElementById('waBtn');
-  wa.href = "https://wa.me/?text=" + encodeURIComponent(MSG);
-
-  var shareBtn = document.getElementById('shareBtn');
-  shareBtn.dataset.label = shareBtn.innerHTML;
-  shareBtn.addEventListener('click', function(ev){
-    ev.preventDefault();
-    if (navigator.share){
-      navigator.share({title:"سبوع يزن 💙", text:MSG, url:PAGE}).catch(function(){});
-    } else if (navigator.clipboard){
-      navigator.clipboard.writeText(MSG).then(function(){
-        shareBtn.innerHTML = "✅ اتنسخ.. ابعته لأي حد";
-        setTimeout(function(){ shareBtn.innerHTML = shareBtn.dataset.label; }, 2400);
-      }).catch(function(){ window.open(wa.href, "_blank"); });
-    } else {
-      window.open(wa.href, "_blank");
-    }
-  });
 
   // calendar file
   document.getElementById('icsBtn').addEventListener('click', function(){
