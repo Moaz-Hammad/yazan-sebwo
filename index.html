@@ -178,25 +178,50 @@
   .card{position:relative;overflow:hidden}
 
 
-  /* ---------- music button ---------- */
-  .music-btn{
-    position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;z-index:30;
-    width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;
-    display:grid;place-items:center;color:#4A3410;padding:0;
-    background:linear-gradient(180deg,#F7DFAE,#E2B45F);
-    box-shadow:0 12px 26px -10px rgba(217,169,78,.95), inset 0 1px 0 #FFF3D8, 0 0 0 1px rgba(217,169,78,.5);
-    transition:transform .18s ease;
+  /* ---------- music controls ---------- */
+  .btn-music{
+    grid-column:1 / -1;
+    color:#0E3557;background:linear-gradient(180deg,#E2EFFC,#AACFF1);
+    border:1px solid rgba(120,175,225,.95);
+    box-shadow:0 14px 28px -14px rgba(61,100,145,.9), inset 0 1px 0 #F7FBFF;
+    font-size:1.04rem;padding:16px 18px;
   }
-  .music-btn:active{transform:scale(.94)}
-  .music-btn svg{width:26px;height:26px}
-  .music-btn .pause{display:none}
-  .music-btn.playing .pause{display:block}
-  .music-btn.playing .note{display:none}
-  .music-btn.playing::after{
-    content:"";position:absolute;inset:-7px;border-radius:50%;
-    border:2px solid rgba(217,169,78,.55);animation:ring 1.8s ease-out infinite;
+  .btn-music.playing{
+    color:#5A3E10;background:linear-gradient(180deg,#FCE8BE,#E7BC67);
+    border-color:rgba(217,169,78,.95);
+    box-shadow:0 14px 28px -12px rgba(217,169,78,.95), inset 0 1px 0 #FFF7E2;
   }
-  @keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+  .btn-music svg{width:22px;height:22px;flex:0 0 22px}
+  .btn-music .mtxt{white-space:nowrap}
+  .topbar .mtxt{white-space:nowrap}
+  .btn-music .ic-pause{display:none}
+  .btn-music.playing .ic-pause{display:block}
+  .btn-music.playing .ic-note{display:none}
+  .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+  .btn-music.playing .eq{display:flex}
+  .eq i{width:3px;background:currentColor;border-radius:2px;height:7px;animation:eq .9s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.15s}
+  .eq i:nth-child(3){animation-delay:.3s}
+  @keyframes eq{0%,100%{height:6px}50%{height:17px}}
+
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:40;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;border:0;cursor:pointer;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 9px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 8px 20px -12px rgba(61,100,145,.75);
+    font-family:'Cairo',sans-serif;font-weight:700;font-size:.98rem;color:#2B4C6F;
+    transform:translateY(-115%);transition:transform .35s ease;
+  }
+  .topbar.show{transform:none}
+  .topbar.playing{color:#8A5E12;background:rgba(255,249,236,.96)}
+  .topbar svg{width:20px;height:20px;flex:0 0 20px}
+  .topbar .ic-pause{display:none}
+  .topbar.playing .ic-pause{display:block}
+  .topbar.playing .ic-note{display:none}
+  .topbar .eq{height:16px}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -213,6 +238,14 @@
 </style>
 </head>
 <body>
+
+<button class="topbar" id="musicTop" type="button" aria-pressed="false" aria-label="شغّل أغنية يزن">
+  <svg class="ic-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.5v11.2a3.2 3.2 0 1 1-2-3V7.2l-7 1.6v8.9a3.2 3.2 0 1 1-2-3V6.2L20 3.5z"/></svg>
+  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.8"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.8"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="mtxt">شغّل أغنية يزن</span>
+</button>
+
 
 <div class="sky" aria-hidden="true">
   <div class="moon"></div>
@@ -318,6 +351,10 @@
   </section>
 
   <section class="actions reveal">
+    <button class="btn btn-music" id="musicBtn" type="button" aria-pressed="false">
+      <svg class="ic-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.5v11.2a3.2 3.2 0 1 1-2-3V7.2l-7 1.6v8.9a3.2 3.2 0 1 1-2-3V6.2L20 3.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.8"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.8"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="mtxt">شغّل أغنية يزن</span>
+    </button>
     <a class="btn btn-primary" id="shareBtn" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.6 5.6 1.9-5.6 1.9L12 17.6l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M18.6 15.4l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8z" opacity=".65"/></svg> بارك ليزن
     </a>
@@ -369,10 +406,6 @@
   </footer>
 
 <audio id="bgm" src="music.mp3" loop preload="none"></audio>
-<button class="music-btn" id="musicBtn" type="button" aria-label="شغّل الأغنية" aria-pressed="false" title="شغّل الأغنية">
-  <svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.5v11.2a3.2 3.2 0 1 1-2-3V7.2l-7 1.6v8.9a3.2 3.2 0 1 1-2-3V6.2L20 3.5z"/></svg>
-  <svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.8"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.8"/></svg>
-</button>
 </main>
 
 <script>
@@ -463,14 +496,19 @@
 
   // music player
   var bgm = document.getElementById('bgm');
-  var mb = document.getElementById('musicBtn');
+  var mBtn = document.getElementById('musicBtn');
+  var mTop = document.getElementById('musicTop');
+  var controls = [mBtn, mTop];
   function setPlaying(on){
-    mb.classList.toggle('playing', on);
-    mb.setAttribute('aria-pressed', on ? 'true' : 'false');
-    mb.setAttribute('aria-label', on ? 'وقّف الأغنية' : 'شغّل الأغنية');
-    mb.title = on ? 'وقّف الأغنية' : 'شغّل الأغنية';
+    controls.forEach(function(c){
+      c.classList.toggle('playing', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      c.setAttribute('aria-label', on ? 'وقّف الأغنية' : 'شغّل أغنية يزن');
+      var t = c.querySelector('.mtxt');
+      if (t) t.textContent = on ? 'وقّف الأغنية' : 'شغّل أغنية يزن';
+    });
   }
-  mb.addEventListener('click', function(){
+  function toggleMusic(){
     if (bgm.paused){
       var p = bgm.play();
       if (p && p.then) p.then(function(){ setPlaying(true); }).catch(function(){ setPlaying(false); });
@@ -479,10 +517,20 @@
       bgm.pause();
       setPlaying(false);
     }
-  });
+  }
+  controls.forEach(function(c){ c.addEventListener('click', toggleMusic); });
   bgm.addEventListener('play', function(){ setPlaying(true); });
   bgm.addEventListener('pause', function(){ setPlaying(false); });
   bgm.addEventListener('ended', function(){ setPlaying(false); });
+
+  // show the sticky bar once the hero is scrolled away
+  var topbar = document.getElementById('musicTop');
+  function syncBar(){
+    if (window.scrollY > 240) topbar.classList.add('show');
+    else topbar.classList.remove('show');
+  }
+  window.addEventListener('scroll', syncBar, {passive:true});
+  syncBar();
 })();
 </script>
 </body>
